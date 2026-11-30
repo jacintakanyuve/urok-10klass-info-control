@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Информатика 10 класс: Информационное взаимодействие в системах. Управление</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --success: #059669;
+      --success-light: #d1fae5;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .date-pill {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .timer-box {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 10px;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .nav-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-pill.done {
+      border-color: var(--success);
+      color: var(--success);
+      background: var(--success-light);
+    }
+
+    .nav-pill.active.done {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(203, 213, 225, 0.75);
+    }
+
+    .module {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .module.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.52rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+    }
+
+    h3 {
+      font-size: 1.06rem;
+      margin: 16px 0 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    ul, ol {
+      margin: 8px 0 14px 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .time-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .callout {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      margin: 14px 0;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warning);
+      background: var(--warning-light);
+    }
+
+    .callout.success {
+      border-left-color: var(--success);
+      background: var(--success-light);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .info-box strong {
+      display: block;
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .interactive-zone {
+      background: #f8fafc;
+      border: 2px dashed #93c5fd;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    .interactive-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      min-height: 44px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+    }
+
+    .btn-success:hover {
+      background: #047857;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      min-height: 44px;
+      font-size: 0.88rem;
+      border-radius: 9px;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 14px;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      margin: 8px 0 12px;
+    }
+
+    /* Ментальная карта */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .mm-node {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .mm-node:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .mm-node.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 3px 12px rgba(29, 78, 216, 0.14);
+    }
+
+    .mm-node-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .mm-node-sub {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    /* Карточки выбора */
+    .sort-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .sort-item-text {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .sort-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .choice-btn {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .choice-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .choice-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .choice-btn.correct {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    /* SVG сцены */
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-click {
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .svg-click:hover {
+      opacity: 0.84;
+    }
+
+    /* Таблица сравнения */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    table.ctrl-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      font-size: 0.9rem;
+      min-width: 520px;
+    }
+
+    table.ctrl-table th, table.ctrl-table td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.ctrl-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Симулятор САУ БПЛА (Модуль 3) */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      align-items: start;
+      margin-top: 10px;
+    }
+
+    .telemetry-panel {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: "Courier New", Courier, monospace;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      margin-top: 10px;
+    }
+
+    .telemetry-panel strong {
+      color: #38bdf8;
+    }
+
+    /* Конструктор последовательности */
+    .order-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .order-chip {
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .order-chip:hover {
+      background: var(--primary-light);
+    }
+
+    .order-slot {
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .order-slot.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      color: var(--text);
+      background: #fff;
+    }
+
+    /* Тест */
+    .quiz-q {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      min-height: 44px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.93rem;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--primary);
+    }
+
+    .quiz-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #991b1b;
+    }
+
+    .quiz-explain {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      background: var(--warning-light);
+      border-left: 3px solid var(--warning);
+      color: #78350f;
+    }
+
+    /* Карточка результата */
+    .cert-box {
+      border: 3px solid var(--primary);
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .cert-date-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin: 6px 0 4px;
+    }
+
+    .cert-grade {
+      display: inline-block;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--success);
+      background: var(--success-light);
+      padding: 8px 24px;
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 0.93rem;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 16px; }
+      h1 { font-size: 1.32rem; }
+      h2 { font-size: 1.16rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <span class="badge">Информатика • 10 класс</span>
+        <span class="date-pill">Дата: 30.11.2026</span>
+        <span class="timer-box" id="timerDisplay">Время: 00:00 / 45:00</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <nav class="nav-pills" id="navPills">
+        <button class="nav-pill active" onclick="goToStep(0)">Старт</button>
+        <button class="nav-pill" onclick="goToStep(1)">1. Кибернетика и контур</button>
+        <button class="nav-pill" onclick="goToStep(2)">2. Виды управления (САУ/АСУ)</button>
+        <button class="nav-pill" onclick="goToStep(3)">3. Симулятор автопилота</button>
+        <button class="nav-pill" onclick="goToStep(4)">4. Итоговый контроль</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ШАГ 0: ВВЕДЕНИЕ -->
+    <section class="module active" id="step-0">
+      <div class="card">
+        <span class="time-tag">Самостоятельный урок • 45 минут • 30 ноября 2026 г.</span>
+        <h1>Информационное взаимодействие в системах. Управление</h1>
+        <p>Как автопилот удерживает квадрокоптер на заданной высоте при порывах ветра, как компьютер управляет станком с ЧПУ, а нервная система — движением руки? Во всех этих случаях ключевую роль играет <strong>информационное взаимодействие</strong> — обмен сигналами между управляющей частью и объектом управления.</p>
+        <p>На этом уроке ты изучишь кибернетическую модель управления, научишься различать <strong>САУ и АСУ</strong>, разомкнутые и замкнутые контуры, испытаешь автопилот БПЛА в интерактивном симуляторе и выполнишь итоговый контроль.</p>
+
+        <div class="callout">
+          <strong>План работы на урок (45 минут):</strong><br />
+          1. Изучить кибернетический контур управления на интерактивной SVG-схеме и определить роли элементов.<br />
+          2. Разобрать 4 вида систем управления (программное, с ОС, САУ, АСУ) по ментальной карте.<br />
+          3. Настроить устойчивый автопилот в симуляторе БПЛА, собрать 5 шагов цикла управления и пройти тест (8 вопросов).
+        </div>
+
+        <label for="studentNameInput"><strong>Введи фамилию, имя и класс перед началом:</strong></label>
+        <input type="text" id="studentNameInput" class="input-field" placeholder="Например: Ковалёв Никита, 10-А" />
+
+        <div class="nav-footer">
+          <span></span>
+          <button class="btn" onclick="startLesson()">Начать урок →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШАГ 1: КИБЕРНЕТИКА И КОНТУР УПРАВЛЕНИЯ -->
+    <section class="module" id="step-1">
+      <div class="card">
+        <span class="time-tag">Модуль 1 • Рекомендуемое время: 11 минут</span>
+        <h2>1. Кибернетика и информационная сущность управления</h2>
+        <p><strong>Управление</strong> — это целенаправленное <em>информационное воздействие</em> одной системы (управляющей) на другую (управляемую), обеспечивающее сохранение её устойчивости или перевод в новое, заданное состояние.</p>
+        <p>Общие законы получения, хранения, передачи информации и управления в машинах, живых организмах и обществе изучает наука <strong>кибернетика</strong>, основанная американским математиком <strong>Норбертом Винером</strong> в 1948 году.</p>
+
+        <div class="callout warn">
+          <strong>Три обязательных условия, без которых управление невозможно:</strong><br />
+          1. Наличие чёткой <strong>цели управления</strong> (желаемого состояния системы).<br />
+          2. Наличие <strong>алгоритма управления</strong> — правил выбора команд для достижения цели.<br />
+          3. Наличие <strong>информационных каналов</strong> (прямой связи для команд и обратной связи для контроля результата).
+        </div>
+
+        <div class="interactive-zone">
+          <div class="interactive-title">Интерактивная схема: Кибернетический контур управления</div>
+          <p style="font-size: 0.92rem;"><strong>Нажимай на блоки схемы</strong> (или на кнопки ниже), чтобы разобрать функции каждого элемента информационного взаимодействия:</p>
+
+          <div class="svg-box">
+            <svg viewBox="0 0 580 225" style="max-width:580px;">
+              <!-- Цель управления -->
+              <g class="svg-click" onclick="showLoopNode('goal')">
+                <rect x="10" y="34" width="96" height="44" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2" />
+                <text x="58" y="53" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">1. Цель и</text>
+                <text x="58" y="68" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">программа</text>
+              </g>
+              <line x1="106" y1="56" x2="144" y2="56" stroke="#1d4ed8" stroke-width="2.5" />
+              <polygon points="140,51 150,56 140,61" fill="#1d4ed8" />
+
+              <!-- Управляющая система (УО) -->
+              <g class="svg-click" onclick="showLoopNode('ctrl')">
+                <rect x="150" y="26" width="136" height="60" rx="10" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2.5" />
+                <text x="218" y="52" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">2. Управляющий</text>
+                <text x="218" y="69" font-size="11" text-anchor="middle" fill="#dbeafe">объект (УО)</text>
+              </g>
+
+              <!-- Канал прямой связи -->
+              <g class="svg-click" onclick="showLoopNode('direct')">
+                <line x1="286" y1="56" x2="394" y2="56" stroke="#d97706" stroke-width="3.5" />
+                <polygon points="390,50 402,56 390,62" fill="#d97706" />
+                <rect x="298" y="22" width="88" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+                <text x="342" y="38" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#92400e">3. Прямая связь</text>
+                <text x="342" y="74" font-size="10" font-weight="bold" text-anchor="middle" fill="#b45309">Команды</text>
+              </g>
+
+              <!-- Внешнее возмущение -->
+              <line x1="482" y1="2" x2="482" y2="20" stroke="#dc2626" stroke-width="2.5" />
+              <polygon points="477,17 482,26 487,17" fill="#dc2626" />
+              <text x="482" y="12" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#dc2626">Внешние помехи</text>
+
+              <!-- Объект управления (ОУ) -->
+              <g class="svg-click" onclick="showLoopNode('obj')">
+                <rect x="404" y="26" width="158" height="60" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2.5" />
+                <text x="483" y="52" font-size="12" font-weight="bold" text-anchor="middle" fill="#065f46">4. Объект</text>
+                <text x="483" y="69" font-size="11" text-anchor="middle" fill="#047857">управления (ОУ)</text>
+              </g>
+
+              <!-- Канал обратной связи -->
+              <g class="svg-click" onclick="showLoopNode('feedback')">
+                <polyline points="483,86 483,174 218,174 218,92" fill="none" stroke="#0f766e" stroke-width="3.2" />
+                <polygon points="212,96 218,86 224,96" fill="#0f766e" />
+                <rect x="268" y="152" width="166" height="44" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.2" />
+                <text x="351" y="171" font-size="11" font-weight="bold" text-anchor="middle" fill="#115e59">5. Датчики и канал</text>
+                <text x="351" y="186" font-size="11" font-weight="bold" text-anchor="middle" fill="#115e59">обратной связи (ОС)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sort-buttons" style="justify-content: center; margin-bottom: 10px;" id="loopNodeBtns">
+            <button class="choice-btn selected" onclick="showLoopNode('goal', this)">1. Цель</button>
+            <button class="choice-btn" onclick="showLoopNode('ctrl', this)">2. Управляющий объект</button>
+            <button class="choice-btn" onclick="showLoopNode('direct', this)">3. Прямая связь</button>
+            <button class="choice-btn" onclick="showLoopNode('obj', this)">4. Объект управления</button>
+            <button class="choice-btn" onclick="showLoopNode('feedback', this)">5. Обратная связь</button>
+          </div>
+
+          <div class="info-box" id="loopNodeDesc"></div>
+
+          <hr style="margin: 18px 0; border: none; border-top: 1px solid var(--border);" />
+
+          <div class="interactive-title">Тренажёр: Определи элемент контура управления в реальных примерах</div>
+          <div id="m1Container"></div>
+          <button class="btn btn-sm" onclick="checkM1()">Проверить ответы</button>
+          <div class="feedback" id="m1Feedback"></div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="goToStep(0)">← Назад</button>
+          <button class="btn" onclick="goToStep(2)">Дальше: Виды систем управления →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШАГ 2: ВИДЫ СИСТЕМ УПРАВЛЕНИЯ (САУ И АСУ) -->
+    <section class="module" id="step-2">
+      <div class="card">
+        <span class="time-tag">Модуль 2 • Рекомендуемое время: 12 минут</span>
+        <h2>2. Классификация систем управления: САУ, АСУ и типы обратной связи</h2>
+        <p>В информатике и технике системы управления классифицируют по двум главным признакам: <strong>наличию обратной связи</strong> и <strong>степени участия человека</strong> в принятии решений.</p>
+
+        <h3>Интерактивная ментальная карта: 4 вида управления</h3>
+        <p style="font-size: 0.92rem;">Нажимай на карточки, чтобы разобрать отличия и запомнить примеры:</p>
+
+        <div class="mindmap-grid" id="ctrlMindmap">
+          <button class="mm-node active" onclick="showCtrlNode('prog', this)">
+            <div class="mm-node-title">1. Разомкнутое</div>
+            <div class="mm-node-sub">Без обратной связи</div>
+          </button>
+          <button class="mm-node" onclick="showCtrlNode('closed', this)">
+            <div class="mm-node-title">2. Замкнутое</div>
+            <div class="mm-node-sub">С обратной связью</div>
+          </button>
+          <button class="mm-node" onclick="showCtrlNode('sau', this)">
+            <div class="mm-node-title">3. Автоматическое (САУ)</div>
+            <div class="mm-node-sub">Без участия человека</div>
+          </button>
+          <button class="mm-node" onclick="showCtrlNode('asu', this)">
+            <div class="mm-node-title">4. Автоматизированное (АСУ)</div>
+            <div class="mm-node-sub">Человек + компьютер</div>
+          </button>
+        </div>
+
+        <div class="callout" id="ctrlNodeDetail"></div>
+
+        <h3>Сравнение отрицательной и положительной обратной связи</h3>
+        <div class="table-wrap">
+          <table class="ctrl-table">
+            <thead>
+              <tr>
+                <th>Вид обратной связи</th>
+                <th>Как влияет на ошибку (отклонение)</th>
+                <th>Роль и примеры</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Отрицательная ОС</strong></td>
+                <td><strong>Уменьшает (гасит)</strong> возникшее отклонение, возвращая систему к цели</td>
+                <td>Обеспечивает <em>устойчивость и гомеостаз</em>: термостат, автопилот, регулятор напряжения, терморегуляция организма</td>
+              </tr>
+              <tr>
+                <td><strong>Положительная ОС</strong></td>
+                <td><strong>Усиливает (разгоняет)</strong> отклонение, уводя систему от равновесия</td>
+                <td>Вызывает <em>лавинообразный процесс</em>: акустический свист микрофона у колонки, цепная реакция, вирусный рост репостов</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="interactive-zone">
+          <div class="interactive-title">Тренажёр: Классифицируй 5 систем управления</div>
+          <p style="font-size: 0.92rem;">Определи точный тип управления для каждого примера:</p>
+          <div id="m2Container"></div>
+          <button class="btn btn-sm" onclick="checkM2()">Проверить классификацию</button>
+          <div class="feedback" id="m2Feedback"></div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="goToStep(1)">← Назад</button>
+          <button class="btn" onclick="goToStep(3)">Дальше: Симулятор автопилота БПЛА →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШАГ 3: СИМУЛЯТОР САУ БПЛА И ЦИКЛ УПРАВЛЕНИЯ -->
+    <section class="module" id="step-3">
+      <div class="card">
+        <span class="time-tag">Модуль 3 • Рекомендуемое время: 14 минут</span>
+        <h2>3. Практикум: Симулятор САУ высоты БПЛА и цикл управления</h2>
+
+        <div class="interactive-zone">
+          <div class="interactive-title">Практикум 3.1: Испытай систему удержания высоты квадрокоптера (Цель: 50 м)</div>
+          <p style="font-size: 0.92rem;"><strong>Инженерная задача:</strong> Включи внешнее возмущение <strong>«Нисходящий порыв ветра»</strong> и проверь, как ведёт себя беспилотник при разных алгоритмах управления. Настрой <strong>устойчивую автоматическую систему (САУ)</strong>, которая при порыве ветра точно удержит высоту <strong>50 м</strong>!</p>
+
+          <div class="sim-grid">
+            <div>
+              <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 6px;">1. Алгоритм контроллера (тип связи):</div>
+              <div class="sort-buttons" style="margin-bottom: 12px;" id="simModeBtns">
+                <button class="choice-btn selected" onclick="setDroneSim('mode', 'open', this)">Разомкнутый (фикс. тяга)</button>
+                <button class="choice-btn" onclick="setDroneSim('mode', 'neg', this)">Отрицательная ОС</button>
+                <button class="choice-btn" onclick="setDroneSim('mode', 'pos', this)">Положительная ОС</button>
+              </div>
+
+              <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 6px;">2. Датчик высоты (Лидар / Барометр):</div>
+              <div class="sort-buttons" style="margin-bottom: 12px;" id="simSensBtns">
+                <button class="choice-btn selected" onclick="setDroneSim('sensor', false, this)">Отключён</button>
+                <button class="choice-btn" onclick="setDroneSim('sensor', true, this)">Включён (канал ОС)</button>
+              </div>
+
+              <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 6px;">3. Внешняя среда (возмущение):</div>
+              <div class="sort-buttons" style="margin-bottom: 14px;" id="simWindBtns">
+                <button class="choice-btn selected" onclick="setDroneSim('wind', false, this)">Штиль (нет ветра)</button>
+                <button class="choice-btn" onclick="setDroneSim('wind', true, this)">Порыв ветра вниз (−20 м)</button>
+              </div>
+
+              <button class="btn btn-sm btn-success" onclick="verifyDroneMission()">Зафиксировать испытание в ветер</button>
+              <div class="feedback" id="m3aFeedback"></div>
+            </div>
+
+            <div>
+              <div class="svg-box" style="margin-top: 0;" id="droneSimSvg"></div>
+              <div class="telemetry-panel" id="droneTelemetry"></div>
+            </div>
+          </div>
+
+          <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);" />
+
+          <div class="interactive-title">Практикум 3.2: Собери 5 шагов информационного цикла управления</div>
+          <p style="font-size: 0.92rem;">Нажимай на карточки этапов в правильном логическом порядке от 1-го до 5-го:</p>
+
+          <div class="order-pool" id="orderPool"></div>
+          <div id="orderSlots">
+            <div class="order-slot" id="slot-0">Шаг 1: ...</div>
+            <div class="order-slot" id="slot-1">Шаг 2: ...</div>
+            <div class="order-slot" id="slot-2">Шаг 3: ...</div>
+            <div class="order-slot" id="slot-3">Шаг 4: ...</div>
+            <div class="order-slot" id="slot-4">Шаг 5: ...</div>
+          </div>
+
+          <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-sm btn-secondary" onclick="resetOrder()">Сбросить</button>
+            <button class="btn btn-sm" onclick="checkOrder()">Проверить цикл управления</button>
+          </div>
+          <div class="feedback" id="m3bFeedback"></div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="goToStep(2)">← Назад</button>
+          <button class="btn" onclick="goToStep(4)">Перейти к итоговому контролю →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШАГ 4: ИТОГОВЫЙ КОНТРОЛЬ -->
+    <section class="module" id="step-4">
+      <div class="card">
+        <span class="time-tag">Модуль 4 • Рекомендуемое время: 8 минут</span>
+        <h2>4. Итоговый контроль знаний</h2>
+        <p>Ответь на 8 вопросов по всем разделам урока. После проверки ты увидишь пояснения к ошибочным ответам и получишь именную карточку с оценкой.</p>
+
+        <div id="finalQuizContainer"></div>
+
+        <button class="btn btn-success" style="width: 100%; margin-top: 10px;" onclick="finishLesson()">Завершить урок и получить оценку</button>
+
+        <div id="certificateSection" style="display: none;">
+          <div class="cert-box">
+            <div style="font-size: 0.88rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">
+              Карточка прохождения урока • Информатика 10 класс
+            </div>
+            <div class="cert-date-badge">Дата урока: 30 ноября 2026 г. (30.11.2026)</div>
+            <h2 id="certStudentName" style="margin: 8px 0; color: var(--text);">Ученик 10 класса</h2>
+            <p style="margin-bottom: 4px;">Тема: «Информационное взаимодействие в системах. Управление»</p>
+            <div class="cert-grade" id="certGradeText">Оценка: 5 (Отлично)</div>
+            <p id="certStats" style="font-weight: 600;"></p>
+            <p id="certPracticeSummary" style="font-size: 0.9rem; color: var(--text-muted);"></p>
+            <p id="certCode" style="font-family: monospace; font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;"></p>
+            <div class="callout success" style="text-align: left; margin-top: 12px;">
+              Сделай скриншот этой карточки и отправь учителю для выставления оценки в журнал!
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="goToStep(3)">← Вернуться к симулятору</button>
+          <button class="btn btn-secondary btn-sm" onclick="resetAll()">Пройти заново</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // --- СОСТОЯНИЕ УРОКА ---
+    const state = {
+      currentStep: 0,
+      completedSteps: [false, false, false, false, false],
+      secondsElapsed: 0,
+      studentName: "",
+      drone: { mode: "open", sensor: false, wind: false },
+      m3aDone: false,
+      m3bDone: false
+    };
+
+    // --- ТАЙМЕР ---
+    setInterval(() => {
+      state.secondsElapsed++;
+      const m = String(Math.floor(state.secondsElapsed / 60)).padStart(2, "0");
+      const s = String(state.secondsElapsed % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `Время: ${m}:${s} / 45:00`;
+    }, 1000);
+
+    // --- НАВИГАЦИЯ ---
+    function goToStep(idx) {
+      document.querySelectorAll(".module").forEach((el, i) => el.classList.toggle("active", idx === i));
+      document.querySelectorAll(".nav-pill").forEach((pill, i) => {
+        pill.classList.toggle("active", idx === i);
+        pill.classList.toggle("done", state.completedSteps[i]);
+      });
+      state.currentStep = idx;
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function markStepDone(idx) {
+      state.completedSteps[idx] = true;
+      const pills = document.querySelectorAll(".nav-pill");
+      if (pills[idx]) pills[idx].classList.add("done");
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const done = state.completedSteps.filter(Boolean).length;
+      const pct = Math.min(100, Math.round((done / 4) * 100));
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function startLesson() {
+      const val = document.getElementById("studentNameInput").value.trim();
+      state.studentName = val || "Ученик 10 класса";
+      markStepDone(0);
+      goToStep(1);
+    }
+
+    // --- УНИВЕРСАЛЬНЫЙ РЕНДЕР ТРЕНАЖЁРОВ ---
+    const sortStorage = { m1Container: {}, m2Container: {} };
+
+    function buildSortModule(containerId, items, options) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = "";
+      items.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "sort-item";
+        div.innerHTML = `
+          <div class="sort-item-text"><strong>${idx + 1}.</strong> ${item.text}</div>
+          <div class="sort-buttons" id="${containerId}-btns-${idx}">
+            ${options.map(opt => `
+              <button class="choice-btn" onclick="selectSortOption('${containerId}', ${idx}, '${opt}', this)">${opt}</button>
+            `).join("")}
+          </div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function selectSortOption(containerId, idx, opt, btn) {
+      sortStorage[containerId][idx] = opt;
+      const group = document.getElementById(`${containerId}-btns-${idx}`);
+      group.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected", "correct", "wrong"));
+      btn.classList.add("selected");
+    }
+
+    function evaluateSortModule(containerId, items, feedbackId, onSuccess) {
+      let ok = 0;
+      items.forEach((item, idx) => {
+        const group = document.getElementById(`${containerId}-btns-${idx}`);
+        const chosen = sortStorage[containerId][idx];
+        group.querySelectorAll(".choice-btn").forEach(b => {
+          b.classList.remove("selected", "correct", "wrong");
+          if (b.textContent === chosen) {
+            if (chosen === item.answer) {
+              b.classList.add("correct");
+              ok++;
+            } else {
+              b.classList.add("wrong");
+            }
+          }
+        });
+      });
+      const fb = document.getElementById(feedbackId);
+      if (ok === items.length) {
+        fb.style.color = "var(--success)";
+        fb.textContent = `Отлично! Все ${ok} из ${items.length} ответов верны!`;
+        if (onSuccess) onSuccess();
+      } else {
+        fb.style.color = "var(--warning)";
+        fb.textContent = `Правильно: ${ok} из ${items.length}. Исправь выделенные красным пункты.`;
+      }
+    }
+
+    // --- МОДУЛЬ 1: КОНТУР УПРАВЛЕНИЯ ---
+    const loopNodesInfo = {
+      goal: "<strong>1. Цель и программа управления:</strong> задаёт требуемое значение параметра (уставку) — например, высота 50 м, температура 205 °C на сопле 3D-принтера или скорость 90 км/ч.",
+      ctrl: "<strong>2. Управляющий объект (УО):</strong> «мозг» системы (микроконтроллер, процессор, пилот, дирижёр). Сравнивает реальное состояние с целью и по алгоритму вычисляет нужное управляющее воздействие.",
+      direct: "<strong>3. Канал прямой связи и исполнительный механизм:</strong> передаёт команды от УО к ОУ. Исполнительный механизм (двигатель, нагреватель, клапан, сервопривод) превращает слабый информационный сигнал в физическое действие.",
+      obj: "<strong>4. Объект управления (ОУ):</strong> управляемая система (самолёт, станок, теплица, оркестр), состояние которой меняется под действием команд и случайных внешних помех (возмущений).",
+      feedback: "<strong>5. Датчики и канал обратной связи (ОС):</strong> датчики измеряют текущее состояние ОУ (термопара, GPS, лидар) и отправляют эти данные обратно в УО, позволяя мгновенно исправлять отклонения."
+    };
+
+    function showLoopNode(key, btn) {
+      const btns = document.getElementById("loopNodeBtns").querySelectorAll(".choice-btn");
+      btns.forEach(b => b.classList.remove("selected"));
+      if (btn) {
+        btn.classList.add("selected");
+      } else {
+        const idx = ["goal", "ctrl", "direct", "obj", "feedback"].indexOf(key);
+        if (idx >= 0 && btns[idx]) btns[idx].classList.add("selected");
+      }
+      document.getElementById("loopNodeDesc").innerHTML = loopNodesInfo[key];
+    }
+    showLoopNode("goal");
+
+    const m1Data = [
+      { text: "Термистор (датчик температуры) передаёт контроллеру 3D-принтера текущую температуру хотэнда.", answer: "Обратная связь (ОС)" },
+      { text: "Микроконтроллер полётного контроллера вычисляет обороты моторов по алгоритму стабилизации.", answer: "Управляющий объект (УО)" },
+      { text: "Электронный сигнал «увеличить мощность нагрева на 30%», идущий от платы к ТЭНу.", answer: "Прямая связь (команда)" },
+      { text: "Внезапный сильный порыв бокового ветра, сбивающий дрон с курса.", answer: "Внешнее возмущение" },
+      { text: "Механическая рука промышленного робота, выполняющая сварку кузова автомобиля.", answer: "Объект управления (ОУ)" }
+    ];
+    buildSortModule("m1Container", m1Data, [
+      "Управляющий объект (УО)",
+      "Объект управления (ОУ)",
+      "Прямая связь (команда)",
+      "Обратная связь (ОС)",
+      "Внешнее возмущение"
+    ]);
+    function checkM1() {
+      evaluateSortModule("m1Container", m1Data, "m1Feedback", () => markStepDone(1));
+    }
+
+    // --- МОДУЛЬ 2: МЕНТАЛЬНАЯ КАРТА ВИДОВ УПРАВЛЕНИЯ ---
+    const ctrlDetails = {
+      prog: "<strong>1. Разомкнутое (программное) управление без ОС:</strong> УО подаёт команды строго по расписанию или жёсткой программе, не получая информации о реальном результате. Просто и дёшево, но <em>не умеет компенсировать внешние помехи</em>. <em>Примеры:</em> уличный светофор по таймеру, микроволновка, тостер.",
+      closed: "<strong>2. Замкнутое управление (с обратной связью):</strong> УО постоянно получает показания датчиков и корректирует команды, пока не будет достигнута цель. Устойчиво к внешним возмущениям. <em>Примеры:</em> климат-контроль, PID-регулятор температуры, робот-пылесос с лидаром.",
+      sau: "<strong>3. Автоматическая система управления (САУ):</strong> работает <strong>полностью автономно, без непосредственного участия человека</strong> (человек лишь заранее задаёт цель и параметры). <em>Примеры:</em> холодильник, антиблокировочная система тормозов (ABS), автопилот в режиме удержания высоты.",
+      asu: "<strong>4. Автоматизированная система управления (АСУ):</strong> человеко-машинная система, где компьютеры собирают, обрабатывают и визуализируют данные, но <strong>окончательное решение принимает человек-оператор</strong>. <em>Примеры:</em> система управления воздушным движением (авиадиспетчер), АСУ электростанции, электронный школьный журнал."
+    };
+
+    function showCtrlNode(key, btn) {
+      document.querySelectorAll("#ctrlMindmap .mm-node").forEach(el => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("ctrlNodeDetail").innerHTML = ctrlDetails[key];
+    }
+    showCtrlNode("prog");
+
+    const m2Data = [
+      { text: "Авиадиспетчер за компьютерным пультом с радарами принимает решение о посадке самолёта.", answer: "АСУ (автоматизированная)" },
+      { text: "Система ABS автомобиля сама десятки раз в секунду регулирует давление в тормозах при юзе колёс без вмешательства водителя.", answer: "САУ (автоматическая с ОС)" },
+      { text: "Кухонный тостер отключает нагрев ровно через 2 минуты по таймеру, даже если хлеб уже подгорел.", answer: "Разомкнутая (без ОС)" },
+      { text: "Умный терморегулятор теплицы сам открывает форточку при +28 °C и закрывает при +20 °C.", answer: "САУ (автоматическая с ОС)" },
+      { text: "Информационная система банка собирает данные о заявках, но окончательное одобрение крупного кредита утверждает специалист.", answer: "АСУ (автоматизированная)" }
+    ];
+    buildSortModule("m2Container", m2Data, [
+      "Разомкнутая (без ОС)",
+      "САУ (автоматическая с ОС)",
+      "АСУ (автоматизированная)"
+    ]);
+    function checkM2() {
+      evaluateSortModule("m2Container", m2Data, "m2Feedback", () => markStepDone(2));
+    }
+
+    // --- МОДУЛЬ 3.1: СИМУЛЯТОР САУ ВЫСОТЫ БПЛА ---
+    function setDroneSim(key, val, btn) {
+      state.drone[key] = val;
+      const map = { mode: "simModeBtns", sensor: "simSensBtns", wind: "simWindBtns" };
+      document.getElementById(map[key]).querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      document.getElementById("m3aFeedback").textContent = "";
+      renderDroneSim();
+    }
+
+    function computeDroneState() {
+      const { mode, sensor, wind } = state.drone;
+      let alt = 50;
+      let thrust = "50% (базовая)";
+      let status = "Стабильно";
+      let color = "#059669";
+      let explain = "При штиле базовой тяги хватает для зависания на 50 м.";
+
+      if (!wind) {
+        if (mode === "pos" && sensor) {
+          alt = 78;
+          thrust = "100% (РАЗГОН ОШИБКИ!)";
+          status = "НЕУСТОЙЧИВОСТЬ";
+          color = "#dc2626";
+          explain = "Положительная ОС усилила малейшее колебание — дрон потерял управление и бесконтрольно улетел вверх!";
+        }
+      } else {
+        // Есть порыв ветра вниз (-20 м)
+        if (mode === "open" || !sensor) {
+          alt = 30;
+          thrust = "50% (без коррекции)";
+          status = "ПРОСАДКА (−20 м)";
+          color = "#dc2626";
+          explain = !sensor
+            ? "Датчик высоты выключен — канал обратной связи разорван! Контроллер не видит падения высоты."
+            : "Разомкнутое программное управление не использует ОС — порыв ветра сбросил дрон до 30 м.";
+        } else if (mode === "neg" && sensor) {
+          alt = 50;
+          thrust = "80% (компенсация +30%)";
+          status = "СТАБИЛЬНО (50 м)";
+          color = "#059669";
+          explain = "Датчик зафиксировал снижение (Δh = −20 м) → контроллер с отрицательной ОС увеличил тягу моторов → высота 50 м удержана!";
+        } else if (mode === "pos" && sensor) {
+          alt = 8;
+          thrust = "10% (АВАРИЯ!)";
+          status = "ПАДЕНИЕ (ПОЛОЖ. ОС)";
+          color = "#dc2626";
+          explain = "Ошибка знака обратной связи! Вместо увеличения тяги при просадке положительная ОС уменьшила тягу — дрон рухнул вниз!";
+        }
+      }
+
+      return { alt, thrust, status, color, explain };
+    }
+
+    function renderDroneSim() {
+      const res = computeDroneState();
+      const { sensor, wind } = state.drone;
+
+      // Отображение высоты 0..90 м на Y: 195 (земля) .. 25 (верх)
+      const droneY = Math.max(28, Math.min(182, 195 - (res.alt / 90) * 165));
+      const targetY = 195 - (50 / 90) * 165; // 103.3
+
+      const svg = `
+        <svg viewBox="0 0 340 215" style="max-width:340px;">
+          <!-- Небо и земля -->
+          <rect x="8" y="8" width="324" height="187" rx="10" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5" />
+          <rect x="8" y="195" width="324" height="14" rx="4" fill="#334155" />
+
+          <!-- Шкала высот слева -->
+          <line x1="42" y1="25" x2="42" y2="195" stroke="#64748b" stroke-width="1.5" />
+          <text x="36" y="32" font-size="9.5" text-anchor="end" fill="#475569">90 м</text>
+          <text x="36" y="${targetY + 3}" font-size="10" font-weight="bold" text-anchor="end" fill="#1d4ed8">50 м</text>
+          <text x="36" y="193" font-size="9.5" text-anchor="end" fill="#475569">0 м</text>
+
+          <!-- Целевая линия 50 м -->
+          <line x1="42" y1="${targetY}" x2="322" y2="${targetY}" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="6,4" />
+          <text x="316" y="${targetY - 5}" font-size="10" font-weight="bold" text-anchor="end" fill="#1d4ed8">Цель: 50 м</text>
+
+          <!-- Порыв ветра -->
+          ${wind ? `
+            <g stroke="#0284c7" stroke-width="2.2" fill="none">
+              <line x1="115" y1="22" x2="115" y2="56" />
+              <polyline points="110,50 115,58 120,50" />
+              <line x1="225" y1="22" x2="225" y2="56" />
+              <polyline points="220,50 225,58 230,50" />
+            </g>
+            <text x="170" y="34" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#0369a1">Порыв ветра вниз!</text>
+          ` : ""}
+
+          <!-- Луч датчика высоты (лидара) к земле -->
+          ${sensor ? `
+            <line x1="170" y1="${droneY + 8}" x2="170" y2="195" stroke="#0f766e" stroke-width="2" stroke-dasharray="4,3" />
+            <text x="178" y="${(droneY + 195) / 2}" font-size="9.5" font-weight="bold" fill="#0f766e">ОС: ${res.alt} м</text>
+          ` : ""}
+
+          <!-- Квадрокоптер (БПЛА) -->
+          <g transform="translate(170, ${droneY})">
+            <line x1="-32" y1="-4" x2="32" y2="-4" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+            <line x1="-42" y1="-9" x2="-22" y2="-9" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+            <line x1="22" y1="-9" x2="42" y2="-9" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+            <rect x="-15" y="-9" width="30" height="14" rx="5" fill="${res.color}" stroke="#0f172a" stroke-width="1.8" />
+            <circle cx="0" cy="-2" r="3" fill="#ffffff" />
+          </g>
+        </svg>
+      `;
+
+      document.getElementById("droneSimSvg").innerHTML = svg;
+      const err = res.alt - 50;
+      document.getElementById("droneTelemetry").innerHTML = `
+        <div><strong>Фактическая высота:</strong> ${res.alt} м (Ошибка Δh = ${err > 0 ? "+" + err : err} м)</div>
+        <div><strong>Тяга двигателей:</strong> ${res.thrust}</div>
+        <div><strong>Состояние:</strong> <span style="color:${res.color === '#059669' ? '#34d399' : '#f87171'}; font-weight:bold;">${res.status}</span></div>
+        <div style="margin-top:4px; color:#cbd5e1; font-size:0.82rem;">${res.explain}</div>
+      `;
+    }
+    renderDroneSim();
+
+    function verifyDroneMission() {
+      const { mode, sensor, wind } = state.drone;
+      const fb = document.getElementById("m3aFeedback");
+      const errs = [];
+
+      if (!wind) errs.push("включи внешнее возмущение (порыв ветра), чтобы проверить устойчивость системы");
+      if (!sensor) errs.push("включи датчик высоты (канал обратной связи)");
+      if (mode !== "neg") errs.push("выбери алгоритм с отрицательной обратной связью для гашения отклонений");
+
+      if (errs.length === 0) {
+        state.m3aDone = true;
+        fb.style.color = "var(--success)";
+        fb.textContent = "Превосходно! Замкнутая САУ с датчиком и отрицательной обратной связью успешно компенсировала порыв ветра и удержала высоту 50 м!";
+        if (state.m3aDone && state.m3bDone) markStepDone(3);
+      } else {
+        fb.style.color = "var(--danger)";
+        fb.textContent = "Испытание не пройдено: " + errs.join("; ") + ".";
+      }
+    }
+
+    // --- МОДУЛЬ 3.2: КОНСТРУКТОР 5 ШАГОВ ЦИКЛА УПРАВЛЕНИЯ ---
+    const orderSteps = [
+      { id: "u1", label: "Задание цели управления (желаемого значения параметра системы)" },
+      { id: "u2", label: "Измерение фактического состояния объекта датчиками и передача по каналу ОС" },
+      { id: "u3", label: "Сравнение фактического состояния с целью в УО и вычисление отклонения (ошибки)" },
+      { id: "u4", label: "Выработка управляющей команды по алгоритму управления и передача по прямой связи" },
+      { id: "u5", label: "Изменение состояния объекта управления через исполнительный механизм" }
+    ];
+    const correctSequence = ["u1", "u2", "u3", "u4", "u5"];
+    let userSequence = [];
+
+    function initOrder() {
+      const pool = document.getElementById("orderPool");
+      pool.innerHTML = "";
+      const shuffled = [...orderSteps].sort(() => Math.random() - 0.5);
+      shuffled.forEach(item => {
+        pool.innerHTML += `<button class="order-chip" id="chip-${item.id}" onclick="pickOrderStep('${item.id}', '${item.label}')">${item.label}</button>`;
+      });
+    }
+
+    function pickOrderStep(id, label) {
+      if (userSequence.length >= 5 || userSequence.includes(id)) return;
+      userSequence.push(id);
+      document.getElementById(`chip-${id}`).style.display = "none";
+      const idx = userSequence.length - 1;
+      const slot = document.getElementById(`slot-${idx}`);
+      slot.classList.add("filled");
+      slot.textContent = `Шаг ${idx + 1}: ${label}`;
+    }
+
+    function resetOrder() {
+      userSequence = [];
+      document.querySelectorAll(".order-chip").forEach(el => el.style.display = "inline-block");
+      for (let i = 0; i < 5; i++) {
+        const slot = document.getElementById(`slot-${i}`);
+        slot.classList.remove("filled");
+        slot.style.borderColor = "";
+        slot.textContent = `Шаг ${i + 1}: ...`;
+      }
+      document.getElementById("m3bFeedback").textContent = "";
+    }
+
+    function checkOrder() {
+      if (userSequence.length < 5) {
+        document.getElementById("m3bFeedback").style.color = "var(--warning)";
+        document.getElementById("m3bFeedback").textContent = "Сначала расставь все 5 шагов цикла управления!";
+        return;
+      }
+      let ok = 0;
+      for (let i = 0; i < 5; i++) {
+        const slot = document.getElementById(`slot-${i}`);
+        if (userSequence[i] === correctSequence[i]) {
+          slot.style.borderColor = "var(--success)";
+          ok++;
+        } else {
+          slot.style.borderColor = "var(--danger)";
+        }
+      }
+      const fb = document.getElementById("m3bFeedback");
+      if (ok === 5) {
+        state.m3bDone = true;
+        fb.style.color = "var(--success)";
+        fb.textContent = "Верно! Кибернетический цикл информационного взаимодействия выстроен абсолютно точно.";
+        if (state.m3aDone && state.m3bDone) markStepDone(3);
+      } else {
+        fb.style.color = "var(--danger)";
+        fb.textContent = "Есть ошибки (красные рамки). Проверь логику: цель → датчики → сравнение → команда → исполнение.";
+      }
+    }
+    initOrder();
+
+    // --- МОДУЛЬ 4: ИТОГОВЫЙ ТЕСТ С РАЗБОРОМ ОШИБОК ---
+    const quizData = [
+      {
+        q: "1. Как называется наука об общих закономерностях процессов управления и передачи информации в машинах, живых организмах и обществе?",
+        options: ["Эргономика", "Кибернетика", "Криптография"],
+        correct: 1,
+        explain: "Кибернетика (основана Норбертом Винером) изучает общие принципы управления и информационного взаимодействия в любых сложных системах."
+      },
+      {
+        q: "2. Что с точки зрения информатики является сущностью любого процесса управления?",
+        options: [
+          "Целенаправленное информационное воздействие управляющего объекта на объект управления",
+          "Случайное столкновение физических тел",
+          "Простое копирование файлов на флешку"
+        ],
+        correct: 0,
+        explain: "Управление — это именно целенаправленное информационное воздействие, переводящее объект в требуемое состояние."
+      },
+      {
+        q: "3. Какая информация передаётся по каналу ПРЯМОЙ связи в контуре управления?",
+        options: [
+          "Показания датчиков о реальном состоянии объекта",
+          "Управляющие команды и сигналы от управляющего объекта к объекту управления",
+          "Внешние случайные помехи среды"
+        ],
+        correct: 1,
+        explain: "Прямая связь несёт управляющие команды (УО → ОУ), а обратная связь — данные о фактическом состоянии (ОУ → УО)."
+      },
+      {
+        q: "4. В чём принципиальное отличие автоматической системы управления (САУ) от автоматизированной (АСУ)?",
+        options: [
+          "САУ работает полностью без участия человека, а в АСУ человек-оператор участвует в контуре и принимает ключевые решения",
+          "САУ работает только с компьютерами, а АСУ — только без них",
+          "Между САУ и АСУ нет никакой разницы"
+        ],
+        correct: 0,
+        explain: "Автоматическая система (САУ) автономна, а автоматизированная (АСУ) является человеко-машинной системой."
+      },
+      {
+        q: "5. Почему разомкнутая система управления (без обратной связи) уязвима к внешним возмущениям?",
+        options: [
+          "Потому что в ней отсутствует управляющий объект",
+          "Потому что управляющий объект не получает сведений о реальном состоянии объекта и не может скорректировать команды при помехах",
+          "Потому что она потребляет слишком много электричества"
+        ],
+        correct: 1,
+        explain: "Без канала обратной связи контроллер «слеп» к отклонениям, вызванным внешними помехами."
+      },
+      {
+        q: "6. Какой тип обратной связи используется в автопилоте, холодильнике и системе терморегуляции человека для поддержания стабильности?",
+        options: [
+          "Отрицательная обратная связь",
+          "Положительная обратная связь",
+          "Отсутствие обратной связи"
+        ],
+        correct: 0,
+        explain: "Отрицательная обратная связь направлена на уменьшение (гашение) возникшей ошибки и стабилизацию системы."
+      },
+      {
+        q: "7. К какому явлению приводит положительная обратная связь в технической системе (например, при ошибке знака регулятора высоты дрона)?",
+        options: [
+          "К мгновенной стабилизации на заданной высоте",
+          "К лавинообразному нарастанию отклонения и потере устойчивости (разгону или падению)",
+          "К плавному отключению датчиков"
+        ],
+        correct: 1,
+        explain: "Положительная обратная связь усиливает исходное отклонение, выводя систему из равновесия."
+      },
+      {
+        q: "8. Какую роль выполняет исполнительный механизм (например, электродвигатель или клапан) в автоматической системе управления?",
+        options: [
+          "Измеряет параметры внешней среды",
+          "Преобразует информационный управляющий сигнал в реальное физическое воздействие на объект управления",
+          "Формулирует цель работы предприятия"
+        ],
+        correct: 1,
+        explain: "Исполнительный механизм переводит управляющую команду контроллера в механическое, тепловое или иное физическое действие."
+      }
+    ];
+    const quizAnswers = {};
+
+    function renderQuiz() {
+      const box = document.getElementById("finalQuizContainer");
+      box.innerHTML = "";
+      quizData.forEach((item, qIdx) => {
+        const div = document.createElement("div");
+        div.className = "quiz-q";
+        div.innerHTML = `
+          <div><strong>${item.q}</strong></div>
+          <div id="quiz-opts-${qIdx}">
+            ${item.options.map((opt, oIdx) => `
+              <button class="quiz-opt" onclick="selectQuiz(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join("")}
+          </div>
+          <div class="quiz-explain" id="quiz-exp-${qIdx}"><strong>Пояснение:</strong> ${item.explain}</div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function selectQuiz(qIdx, oIdx, btn) {
+      quizAnswers[qIdx] = oIdx;
+      const box = document.getElementById(`quiz-opts-${qIdx}`);
+      box.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("selected", "correct", "wrong"));
+      btn.classList.add("selected");
+    }
+
+    function finishLesson() {
+      if (Object.keys(quizAnswers).length < quizData.length) {
+        alert("Ответь на все 8 вопросов теста перед завершением урока!");
+        return;
+      }
+
+      let score = 0;
+      quizData.forEach((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const box = document.getElementById(`quiz-opts-${qIdx}`);
+        const exp = document.getElementById(`quiz-exp-${qIdx}`);
+        box.querySelectorAll(".quiz-opt").forEach((b, oIdx) => {
+          b.classList.remove("selected", "correct", "wrong");
+          if (oIdx === item.correct) b.classList.add("correct");
+          else if (oIdx === chosen && chosen !== item.correct) b.classList.add("wrong");
+        });
+        if (chosen === item.correct) {
+          score++;
+          exp.style.display = "none";
+        } else {
+          exp.style.display = "block";
+        }
+      });
+
+      const pct = Math.round((score / quizData.length) * 100);
+      let grade = 2;
+      let label = "Нужно повторить тему";
+      if (score >= 7) { grade = 5; label = "Отлично"; }
+      else if (score >= 5) { grade = 4; label = "Хорошо"; }
+      else if (score >= 4) { grade = 3; label = "Удовлетворительно"; }
+
+      markStepDone(4);
+      const mins = Math.max(1, Math.round(state.secondsElapsed / 60));
+      const practiceDone = [state.completedSteps[1], state.completedSteps[2], state.completedSteps[3]].filter(Boolean).length;
+      const code = `INF10-CTRL-301126-${score}${grade}`;
+
+      document.getElementById("certStudentName").textContent = state.studentName || "Ученик 10 класса";
+      document.getElementById("certGradeText").textContent = `Оценка: ${grade} (${label})`;
+      document.getElementById("certStats").textContent = `Тест: ${score} из ${quizData.length} (${pct}%) • Время работы: ~${mins} мин.`;
+      document.getElementById("certPracticeSummary").textContent = `Выполнено практических модулей: ${practiceDone} из 3`;
+      document.getElementById("certCode").textContent = `Код проверки: ${code}`;
+      document.getElementById("certificateSection").style.display = "block";
+      document.getElementById("certificateSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAll() {
+      if (confirm("Сбросить прогресс и пройти урок заново?")) {
+        location.reload();
+      }
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
